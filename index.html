@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Destiny 🔥</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: radial-gradient(circle at center, #1a0005 0%, #050002 100%);
+      color: #fff;
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    .card {
+      background: rgba(20, 5, 10, 0.75);
+      border: 1px solid rgba(255, 77, 109, 0.2);
+      backdrop-filter: blur(10px);
+      padding: 35px 25px;
+      border-radius: 24px;
+      box-shadow: 0 0 35px rgba(255, 0, 77, 0.2);
+      text-align: center;
+      max-width: 420px;
+      width: 100%;
+      position: relative;
+    }
+
+    .gif-container img {
+      width: 190px;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 18px;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      color: #fff0f3;
+      margin-bottom: 25px;
+      min-height: 65px;
+      line-height: 1.4;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      position: relative;
+    }
+
+    button {
+      padding: 14px 30px;
+      font-size: 16px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .yes-btn {
+      background: linear-gradient(135deg, #ff0055 0%, #ff5277 100%);
+      color: white;
+      box-shadow: 0 0 20px rgba(255, 0, 85, 0.5);
+    }
+
+    .yes-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 30px rgba(255, 0, 85, 0.8);
+    }
+
+    .no-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: #bbb;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .spicy-subtext {
+      font-size: 14px;
+      color: #ff85a1;
+      font-style: italic;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="card">
+    <div class="gif-container">
+      <img id="gif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHI1OHBhZmx3Znc1a281N2F0dGdzdzJydTh2NWpza3prMWs2cGkyYiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/cLS1cf3xm389a/giphy.gif" alt="Sensual vibe" />
+    </div>
+    <h1 id="question">Destiny... are you coming over tonight? 🕯️🍷</h1>
+    <div class="btn-group">
+      <button class="yes-btn" onclick="handleYes()">Yes 🔥</button>
+      <button class="no-btn" id="noBtn" onclick="handleNo()">No 😈</button>
+    </div>
+  </div>
+
+  <script>
+    const prompts = [
+      { text: "Are you sure, Destiny? I've got plans for us... 💋", gif: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNnkzaThqYjRva3pjcWxxeGVpZmZ3cnhuaTZ1ODhhdHZscHRoMzdndSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/L952348A05yy5g2uCB/giphy.gif" },
+      { text: "Don't play hard to get when you know what happens next 😏🔥", gif: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYnJ2M2ZtZTZocTBpMmQ1NWNwbjcxZXF0d3JvZHR1Z296MGdrZXlsZiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/d22UJ4j3vztKA/giphy.gif" },
+      { text: "Wrong button, girl. You belong in my arms tonight 🛑😈", gif: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOG0zbThzMnB5czBrdm8yZnVyd3FwYmdmN3RvdzRyb28xNXdyM3l2dyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/ROF8Okr1YXxOmxmC5Z/giphy.gif" },
+      { text: "Stop teasing me and tap YES... I won't ask again 🔥❤️", gif: "https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExMm4ydW13bnhjNmlud3JsdmdmMm8yaWg4Z3R5bTNkOTVjOXE4ZGtqMSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/OPU6wzx8JrHna/giphy.gif" }
+    ];
+
+    let count = 0;
+    let yesSize = 16;
+
+    function handleNo() {
+      const question = document.getElementById("question");
+      const gif = document.getElementById("gif");
+      const yesBtn = document.querySelector(".yes-btn");
+
+      if (count < prompts.length) {
+        question.innerText = prompts[count].text;
+        gif.src = prompts[count].gif;
+        count++;
+      } else {
+        question.innerText = "You have zero escape routes left, Destiny. Tap YES. 🖤🔥";
+      }
+
+      // Grow the Yes button aggressively
+      yesSize += 12;
+      yesBtn.style.fontSize = `${yesSize}px`;
+      yesBtn.style.padding = `${14 + count * 5}px ${30 + count * 10}px`;
+    }
+
+    function handleYes() {
+      const card = document.getElementById("card");
+      card.innerHTML = `
+        <div class="gif-container">
+          <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHJvd3BjdHJqMWc2YXZxN281MW10bmsxN2JmZnZwZXgxbmlxdTZtaCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/MDJ9IbxxvDUQM/giphy.gif" alt="Sensual" />
+        </div>
+        <h1>That's what I thought. Lock the doors... you're not leaving my room tonight 🖤🔥🔞</h1>
+        <p class="spicy-subtext">Wear that special outfit I like. See you soon. 😉</p>
+      `;
+    }
+  </script>
+</body>
+</html>
+
